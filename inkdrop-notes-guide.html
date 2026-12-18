@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InkDrop Notes User Guide</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1b1f2a; --muted:#5b6475; --accent:#0a66d6; --card:#f3f6fb; --line:#d9e0ec; --note:#fff7e0; --noteline:#f0d98a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0e1320; --fg:#e8ecf5; --muted:#9aa5bd; --accent:#5aa9ff; --card:#161d2f; --line:#26304a; --note:#2a2412; --noteline:#6b5a1f; }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:17px/1.6 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  .layout { display:flex; max-width:1180px; margin:0 auto; }
+  nav.toc { width:290px; flex:0 0 290px; position:sticky; top:0; align-self:flex-start; height:100vh; overflow:auto; padding:28px 20px; border-right:1px solid var(--line); font-size:15px; }
+  nav.toc h2 { margin:0 0 10px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  nav.toc ol { margin:0; padding-left:20px; }
+  nav.toc ol ol { padding-left:16px; margin:2px 0 8px; font-size:14px; }
+  nav.toc li { margin:3px 0; }
+  nav.toc a { color:var(--fg); text-decoration:none; }
+  nav.toc a:hover { color:var(--accent); text-decoration:underline; }
+  main { flex:1; min-width:0; padding:32px 40px 80px; }
+  header.top h1 { margin:0 0 4px; font-size:34px; }
+  header.top p { margin:0; color:var(--muted); }
+  h2.chap { margin:56px 0 12px; padding-top:20px; border-top:2px solid var(--line); font-size:27px; }
+  h3 { margin:30px 0 8px; font-size:20px; }
+  h4 { margin:20px 0 6px; font-size:17px; }
+  a { color:var(--accent); }
+  ul, ol { padding-left:24px; }
+  li { margin:4px 0; }
+  code, kbd, .ui { background:var(--card); border:1px solid var(--line); border-radius:5px; padding:1px 6px; font-size:.92em; }
+  .note { background:var(--note); border:1px solid var(--noteline); border-radius:10px; padding:10px 14px; margin:14px 0; }
+  .tip { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin:14px 0; }
+  table { border-collapse:collapse; width:100%; margin:14px 0; font-size:15.5px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--card); }
+  .toplink { font-size:13px; }
+  footer { margin-top:60px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); padding-top:16px; }
+  .pdfbar { margin:14px 0 0; }
+  .pdfbar a { display:inline-block; padding:8px 14px; border:1px solid var(--accent); border-radius:8px; text-decoration:none; font-size:15px; }
+  @media (max-width: 860px) {
+    .layout { display:block; }
+    nav.toc { position:static; width:auto; height:auto; border-right:0; border-bottom:1px solid var(--line); }
+    main { padding:24px 18px 60px; }
+  }
+  @media print {
+    :root { --bg:#fff; --fg:#000; --muted:#444; --accent:#0a4aa3; --card:#f2f2f2; --line:#bbb; --note:#fff7e0; --noteline:#d6c070; }
+    body { font-size:11.5pt; }
+    .layout { display:block; max-width:none; }
+    nav.toc { position:static; width:auto; height:auto; border:0; page-break-after:always; padding:0 0 10px; }
+    nav.toc a { color:#000; }
+    main { padding:0; }
+    h2.chap { page-break-before:always; border-top:0; margin-top:0; }
+    h3, h4 { page-break-after:avoid; }
+    table, .note, .tip { page-break-inside:avoid; }
+    .pdfbar, .toplink { display:none; }
+    a { color:#000; text-decoration:none; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" id="top" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#getting-started">Getting started</a>
+      <ol>
+        <li><a href="#what-it-is">What InkDrop Notes is</a></li>
+        <li><a href="#welcome">The welcome screens</a></li>
+        <li><a href="#sync">Sync between your devices</a></li>
+        <li><a href="#trial">The free trial and unlocking</a></li>
+      </ol></li>
+    <li><a href="#navigating">Finding your way around</a>
+      <ol>
+        <li><a href="#iphone-ipad">iPhone and iPad</a></li>
+        <li><a href="#mac">Mac</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#library">Library</a></li>
+      </ol></li>
+    <li><a href="#notes">Notes</a>
+      <ol>
+        <li><a href="#new-note">Creating a note</a></li>
+        <li><a href="#quick-notes">Quick Notes</a></li>
+        <li><a href="#formatting">Formatting text</a></li>
+        <li><a href="#attachments">Photos, files and drawings</a></li>
+        <li><a href="#options-menu">The note options menu</a></li>
+        <li><a href="#versions">Version history</a></li>
+        <li><a href="#share-export">Sharing and exporting</a></li>
+        <li><a href="#delete">Deleting a note</a></li>
+      </ol></li>
+    <li><a href="#types">Note types</a>
+      <ol>
+        <li><a href="#todo">To-Do</a></li>
+        <li><a href="#lists">Lists</a></li>
+        <li><a href="#meetings">Meetings</a></li>
+        <li><a href="#accounts">Accounts and logins</a></li>
+        <li><a href="#cards">Business cards</a></li>
+        <li><a href="#scans">Scanned documents</a></li>
+        <li><a href="#voice">Voice notes</a></li>
+        <li><a href="#templates">Templates</a></li>
+      </ol></li>
+    <li><a href="#reminders">Reminders and alerts</a></li>
+    <li><a href="#organizing">Tags, search and organizing</a>
+      <ol>
+        <li><a href="#tags">Tags</a></li>
+        <li><a href="#favorites">Favorite tags</a></li>
+        <li><a href="#bulk-tag">Tagging many notes at once</a></li>
+        <li><a href="#search">Search</a></li>
+        <li><a href="#folders">Folders for attachments</a></li>
+      </ol></li>
+    <li><a href="#security">Privacy and security</a>
+      <ol>
+        <li><a href="#lock-note">Locking a note</a></li>
+        <li><a href="#lock-tag">Locking a tag</a></li>
+        <li><a href="#app-lock">App Lock</a></li>
+      </ol></li>
+    <li><a href="#watch">Apple Watch</a></li>
+    <li><a href="#siri">Siri and Shortcuts</a></li>
+    <li><a href="#backup">Backup, restore and Trash</a>
+      <ol>
+        <li><a href="#backup-auto">Backups and exporting</a></li>
+        <li><a href="#trash">Trash</a></li>
+      </ol></li>
+    <li><a href="#settings">Settings reference</a></li>
+    <li><a href="#help">Tips and troubleshooting</a></li>
+    <li><a href="#support">Support and contact</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <h1>InkDrop Notes User Guide</h1>
+  <p>How to use every part of InkDrop Notes on iPhone, iPad, Mac and Apple Watch. Written for app version 1.0, build 13.</p>
+  <p class="pdfbar"><a href="InkDropNotes-User-Guide.pdf">Download this guide as a PDF</a></p>
+</header>
+
+<!-- 1 -->
+<h2 class="chap" id="getting-started">1. Getting started</h2>
+
+<h3 id="what-it-is">What InkDrop Notes is</h3>
+<p>InkDrop Notes keeps your notes, to-do lists, checklists, meeting notes, logins, business cards, scanned documents, voice recordings and reminders in one app. It runs on iPhone, iPad, Mac and Apple Watch, and your content stays in step across all of them through iCloud.</p>
+
+<h3 id="welcome">The welcome screens</h3>
+<p>The first time you open the app on iPhone or iPad you see a short tour of twelve screens, each with <span class="ui">Back</span> and <span class="ui">Continue</span>. It covers what you can capture, formatting, tags and search, protection, sharing, exporting and importing, version history, backup, syncing across devices, and the Apple Watch. The last screen has <span class="ui">Start Using InkDropNotes Now</span>, which takes you to the screen where you start your free trial or unlock the app.</p>
+
+<h3 id="sync">Sync between your devices</h3>
+<p>Notes, tags, attachments and settings sync automatically through iCloud and stay available offline. Sign in to the same Apple Account, with iCloud turned on, on every device you use. In <strong>Settings</strong>, the <strong>iCloud Sync</strong> section shows whether you are Synced, Syncing or Not synced, and when you last synced.</p>
+
+<h3 id="trial">The free trial and unlocking</h3>
+<p>You can try InkDrop Notes free for 7 days, or unlock it with one lifetime purchase. There is no subscription. The price shown on the unlock button is the current price from the App Store.</p>
+<ul>
+  <li><span class="ui">Start 7-Day Limited Trial</span>: no payment, no automatic charges.</li>
+  <li><span class="ui">Unlock Lifetime</span>: one payment, no limits. <span class="ui">Restore Purchases</span> brings back a purchase you already made.</li>
+</ul>
+<table>
+  <tr><th>What you can make</th><th>7-day trial</th><th>Lifetime</th></tr>
+  <tr><td>Notes (counts every note, including To-Do, Meeting, Account and List notes)</td><td>25</td><td>Unlimited</td></tr>
+  <tr><td>To-Do lists</td><td>5</td><td>Unlimited</td></tr>
+  <tr><td>Meetings</td><td>5</td><td>Unlimited</td></tr>
+  <tr><td>Voice recordings</td><td>5</td><td>Unlimited</td></tr>
+  <tr><td>Business cards</td><td>5</td><td>Unlimited</td></tr>
+  <tr><td>Document scans</td><td>5</td><td>Unlimited</td></tr>
+  <tr><td>Attachments</td><td>5</td><td>Unlimited</td></tr>
+</table>
+<p>Rich text, tags and iCloud sync are included in both. Deleting an item frees a slot. If you reach a limit, the app tells you with <span class="ui">Trial Limit Reached</span> and offers <span class="ui">Unlock Lifetime</span> or <span class="ui">Not Now</span>.</p>
+<div class="note"><strong>When the trial ends.</strong> Your notes and everything you saved are still there, and you can export them at any time with <span class="ui">Export My Data</span>. To create or edit again, unlock the app. Restoring a full backup also needs the lifetime unlock; exporting is always free.</div>
+<p class="toplink"><a href="#top">Back to contents</a></p>
+
+<!-- 2 -->
+<h2 class="chap" id="navigating">2. Finding your way around</h2>
+
+<h3 id="iphone-ipad">iPhone and iPad</h3>
+<p>On iPhone, the bar at the bottom has five tabs: <strong>Dashboard</strong>, <strong>Notes</strong>, <strong>Tags</strong>, <strong>Library</strong> and <strong>Settings</strong>. On iPad the same sections are in a sidebar, plus <strong>Search</strong>. On iPad, To-Do, Lists, Meetings and Accounts open in a two-column view with the list on the left and the open item on the right.</p>
+<p>The <strong>Notes</strong> tab has rows with counts: All Notes, Quicknotes, Favorites, Recently Edited (up to 20), Shared and Locked.</p>
+
+<h3 id="mac">Mac</h3>
+<p>The sidebar has Dashboard, Notes, Tags, Library, Search, Activity and Settings. Useful shortcuts:</p>
+<table>
+  <tr><th>Shortcut</th><th>What it does</th></tr>
+  <tr><td><kbd>Cmd</kbd>+<kbd>N</kbd></td><td>New note</td></tr>
+  <tr><td><kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>N</kbd></td><td>New window</td></tr>
+  <tr><td><kbd>Cmd</kbd>+<kbd>1</kbd> to <kbd>Cmd</kbd>+<kbd>6</kbd></td><td>Jump to the first six sidebar sections (View menu)</td></tr>
+</table>
+<p>The <strong>Note</strong> menu has Add to or Remove from Favorites, Pin or Unpin Note, Duplicate and Move to Trash. When a new list or note on the Mac has unsaved content, the window's back button asks <span class="ui">Do you want to save?</span> before leaving.</p>
+
+<h3 id="dashboard">Dashboard</h3>
+<ul>
+  <li><strong>Favorites</strong>: chips for the tags you starred. Use its menu for <span class="ui">Arrange</span> and <span class="ui">Edit Favorites</span>.</li>
+  <li><strong>Quick Access</strong>: tiles that open Notes, Reminders, To-Do, Meetings, Voice Notes, Business Cards, Scanned Documents, Attachments and Accounts. The first tile, <strong>Quick Note</strong>, creates a note right away.</li>
+  <li><strong>Overview</strong>: live counts for Notes, Quicknotes, Tags, To-Do, Lists, Meetings, Reminders, Voice Notes, Attachments, Scanned Docs, Business Cards, Accounts and Trash. Tap one to open it. Settings lets you show these two across (Full) or three across (Reduced).</li>
+  <li><strong>Pinned Notes</strong> (iPhone and iPad) or <strong>Recent Notes</strong> (Mac).</li>
+</ul>
+
+<h3 id="library">Library</h3>
+<p>The Library tab is where you start new things: <span class="ui">New Note</span>, <span class="ui">New To-Do</span>, <span class="ui">New List</span>, <span class="ui">New Meeting</span>, <span class="ui">New Voice Note</span>, <span class="ui">New Attachment</span>, <span class="ui">New Business Card</span>, <span class="ui">New Scanned Document</span> and <span class="ui">New Account</span>. Below them, a <strong>Templates</strong> section holds <strong>Templates</strong> and <strong>Trash</strong>, each with a count. To browse what you already have, use the Dashboard tiles.</p>
+<p class="toplink"><a href="#top">Back to contents</a></p>
+
+<!-- 3 -->
+<h2 class="chap" id="notes">3. Notes</h2>
+
+<h3 id="new-note">Creating a note</h3>
+<ol>
+  <li>On iPhone or iPad, tap <span class="ui">+</span> to open <strong>Add New</strong>, or use Library &gt; <span class="ui">New Note</span>. On Mac press <kbd>Cmd</kbd>+<kbd>N</kbd>.</li>
+  <li>Choose <span class="ui">Blank Note</span> or <span class="ui">Lined Note</span>.</li>
+  <li>Type a title and your text.</li>
+  <li>Tap <span class="ui">Done</span> (on iPad and Mac a brand-new note shows <span class="ui">Cancel</span> and <span class="ui">Save</span>).</li>
+</ol>
+<p>When you save a new note, a small card asks which tag to give it: choose a tag, tap <span class="ui">New Tag</span>, or choose <span class="ui">Skip for now</span>. If you leave a new note empty it is simply discarded. If you leave one with content using the back button, the app asks <span class="ui">Do you want to save?</span> with Yes, No and Cancel.</p>
+<p>The <strong>Add New</strong> card also offers <span class="ui">Handwriting</span>, <span class="ui">Templates</span> and <span class="ui">Import</span>. Import has <span class="ui">Import Single Note</span> and <span class="ui">Import Handwritten Note</span>, which scans handwritten pages and turns them into editable text (check the recognized text, since handwriting recognition isn't perfect).</p>
+
+<h3 id="quick-notes">Quick Notes</h3>
+<p>A Quick Note is for capturing a thought in a second. Tap the <strong>Quick Note</strong> tile on the Dashboard (iPhone, iPad and Mac): a new note opens with the cursor already in the body. It saves when you go back, is tagged <strong>Quicknotes</strong>, and is named automatically from today's date and the first few words. You can also create one on the Apple Watch or with Siri.</p>
+
+<h3 id="formatting">Formatting text</h3>
+<p>The formatting bar above the keyboard includes:</p>
+<ul>
+  <li>Paragraph styles: Title, Subtitle, Heading and Body.</li>
+  <li>Bold, italic, underline and strikethrough; font, font size and alignment; indent and outdent; undo and redo.</li>
+  <li>Bullet, numbered and lettered lists.</li>
+  <li>Text color and highlight color, from named swatches, <span class="ui">More Colors…</span> for the full grid, and <span class="ui">Remove Highlight</span>.</li>
+  <li><span class="ui">Make Copyable Text</span>: turns the selected text into a paragraph with a tap-to-copy icon.</li>
+  <li>Add Attachment, Copy, Cut, Paste and Show Keyboard. On narrower phones some buttons move into the <strong>Aa</strong> menu.</li>
+</ul>
+<p>Line spacing is in the note's <span class="ui">…</span> menu. Default fonts and colors are in <a href="#settings">Settings</a>.</p>
+
+<h3 id="attachments">Photos, files and drawings</h3>
+<p>Tap the attachment button in the formatting bar to open <strong>Add to Note</strong>:</p>
+<ul>
+  <li><span class="ui">Photo Library</span> and <span class="ui">Take Photo</span> insert a picture at the cursor.</li>
+  <li><span class="ui">Choose from Images</span> reuses an image you already saved in InkDrop Notes.</li>
+  <li><span class="ui">Scan Document</span> scans one or more pages with the camera and saves them as one PDF.</li>
+  <li><span class="ui">Handwriting</span> opens a drawing canvas.</li>
+  <li><span class="ui">Add File</span> attaches a file.</li>
+</ul>
+<p>Images in a note can be selected and resized, and you can mark them up with the built-in markup editor. On the Mac, the insert menu has <span class="ui">Photo</span>, <span class="ui">Import</span> and <span class="ui">Attachment from InkDrop</span>; the Mac has no camera or document scanner. Each photo or file counts toward the trial's attachment limit.</p>
+
+<h3 id="options-menu">The note options menu</h3>
+<p>Tap <span class="ui">…</span> in an open note. The menu offers: Pin Note, Add to Favorites, Tags, Line Spacing, Create Reminder, Share, Export As, Password Protect, Duplicate, Version History and Delete. (If the note already has a reminder or a password, the matching items change to Edit Reminder, Remove Reminder or Change Password.)</p>
+
+<h3 id="versions">Version history</h3>
+<p>InkDrop Notes keeps the last five saved states of a note. Choose <span class="ui">Version History</span>, tap a version, then <span class="ui">Restore</span> and confirm. The note reloads with that earlier text. It also works on To-Do, Meeting and Account notes, and is in the Mac note menu too.</p>
+
+<h3 id="share-export">Sharing and exporting</h3>
+<p>The <span class="ui">Share</span> sheet has three parts:</p>
+<ul>
+  <li><strong>Share</strong>: <span class="ui">Share Note</span> or <span class="ui">Manage Sharing</span> (iCloud collaboration), and <span class="ui">Copy Link</span>.</li>
+  <li><strong>Send a Copy</strong>: choose a contact and <span class="ui">Send to This Person</span>.</li>
+  <li><strong>Export</strong>: <span class="ui">Share via…</span>.</li>
+</ul>
+<p><span class="ui">Export As</span> saves a note as Text, HTML, PDF or Markdown. It isn't offered for password-protected notes. You can also bring notes in from other apps: see <a href="#settings">Import Notes from Other Apps</a>.</p>
+
+<h3 id="delete">Deleting a note</h3>
+<p>Choose <span class="ui">Delete</span> in the note's menu and confirm <span class="ui">Yes</span>. The note goes to <a href="#trash">Trash</a> and can be restored for 30 days.</p>
+<p class="toplink"><a href="#top">Back to contents</a></p>
+
+<!-- 4 -->
+<h2 class="chap" id="types">4. Note types</h2>
+
+<h3 id="todo">To-Do</h3>
+<p>A To-Do note is a named group of checklists with reminders. Choose Library &gt; <span class="ui">New To-Do</span>.</p>
+<ul>
+  <li>Give it a name in <strong>List name</strong>. Use <span class="ui">+</span> to add another checklist card and <span class="ui">Add item</span> to add rows. Press Return to start the next row.</li>
+  <li>Each item has a bell. Tap it to <span class="ui">Add reminder</span> with a date and time, and a <strong>Repeat</strong> choice of Never, Daily, Weekly or Monthly (monthly lets you pick a day, or the last day of the month). <span class="ui">Remove Reminder</span> clears it.</li>
+  <li>Tick an item to mark it done.</li>
+</ul>
+
+<h3 id="lists">Lists</h3>
+<p>A List is a simple checklist, such as a shopping or packing list. It has checkboxes but no reminders and no repeats (use To-Do for those).</p>
+<ul>
+  <li>Choose Library &gt; <span class="ui">New List</span>, type a name, then type the first item. <strong>Press Return</strong> to start the next item automatically.</li>
+  <li><strong>Tick an item</strong> and it is crossed out and greyed on every device.</li>
+  <li><span class="ui">Add item</span> adds a row; the small X deletes one. The Lists screen shows <em>x of y done</em> for each list, and you can swipe a list to delete it.</li>
+  <li>On the Mac a new list shows <span class="ui">Cancel</span> and <span class="ui">Done</span>. If you leave it another way, the app asks <span class="ui">Do you want to save?</span></li>
+</ul>
+<p>On the Apple Watch you can <em>speak</em> a whole list. See <a href="#watch">Apple Watch</a>.</p>
+
+<h3 id="meetings">Meetings</h3>
+<p>A Meeting note holds one meeting with <strong>Meeting Name</strong>, <strong>Date</strong>, <strong>Time</strong>, <strong>Location</strong> and a lined <strong>Notes</strong> area. Tap the green check to save, or the red X to discard. Older notes that contain several meetings show a group screen with <span class="ui">Add Meeting</span>. Meetings are for reading on the Apple Watch; to create or edit them use iPhone, iPad or Mac.</p>
+
+<h3 id="accounts">Accounts and logins</h3>
+<p>Store logins and account details in one place. An Account note is a group (give it a <strong>Name of Account Group</strong>) of entries.</p>
+<ul>
+  <li><span class="ui">+</span> &gt; <span class="ui">Add Entry</span>. Each entry starts with an <strong>Account / App Name</strong>; <span class="ui">Add Field</span> adds Username, Password, Website URL, Account ID or Notes. Passwords are hidden; tap the eye to show one.</li>
+  <li><span class="ui">+</span> &gt; <span class="ui">Import from File…</span> (plain text or CSV) or <span class="ui">Import from Photo…</span> (the photo is read with text recognition). You always get an editable review screen first, with items it was unsure about marked <strong>Needs review</strong>. Nothing is saved until you confirm, and you choose an existing group or a new one.</li>
+  <li><span class="ui">Sort Alphabetically</span> and multi-select delete are in the menu too.</li>
+</ul>
+<p>Passwords and other fields are stored encrypted. On the Apple Watch you only see names, never passwords.</p>
+
+<h3 id="cards">Business cards</h3>
+<ul>
+  <li><strong>Add one:</strong> <span class="ui">+</span> &gt; <span class="ui">Scan Business Card</span> or <span class="ui">Add Manually</span>. To scan, use <span class="ui">Scan Card</span> (live camera) or <span class="ui">Choose from Library</span>.</li>
+  <li><strong>Review:</strong> scanned text always opens <strong>Review Business Card</strong> first, with Name, Job Title, Company, Phone (Work), a second work phone, Cell Phone, Fax, Email, Website and Address. Fix anything, then <span class="ui">Save</span>.</li>
+  <li><strong>Use a card:</strong> tap a phone number, email or website to call, write or open it. <span class="ui">Edit</span> changes the details, and a Notes area holds anything else.</li>
+  <li>On the Mac, use <span class="ui">Import Card Image…</span> or <span class="ui">Add Manually</span>. On the Apple Watch, cards are read-only.</li>
+</ul>
+
+<h3 id="scans">Scanned documents</h3>
+<p>Open <strong>Scanned Documents</strong> from the Dashboard, then <span class="ui">+</span> &gt; <span class="ui">Scan with Camera</span> (multi-page, saved as one PDF) or <span class="ui">Add Photo</span>. Rows show the page count. On the Mac use <span class="ui">Import Document</span> for a PDF or image file, or drag one in.</p>
+
+<h3 id="voice">Voice notes</h3>
+<p>Open <strong>Voice Notes</strong> and tap <span class="ui">Record Voice Note</span>. The first time, allow microphone access. Tap a recording to play it, and delete with <span class="ui">Move to Trash</span>. On the Mac use <span class="ui">Record</span> and <span class="ui">Stop Recording</span>. (To turn speech into text on the Apple Watch, use Quick Note instead.)</p>
+
+<h3 id="templates">Templates</h3>
+<p>Add New &gt; <span class="ui">Templates</span> opens a grid of starting points: Blank Note, Lined Note, Meetings, To-Do List, Business Card and Account / Login. Tap one to create a note from it (on the Mac, <span class="ui">Use Template</span>). The Organize (Arrange) mode lets you drag the grid into the order you like.</p>
+<p class="toplink"><a href="#top">Back to contents</a></p>
+
+<!-- 5 -->
+<h2 class="chap" id="reminders">5. Reminders and alerts</h2>
+<h3>Add a reminder to a note</h3>
+<ol>
+  <li>Open the note and tap <span class="ui">…</span> &gt; <span class="ui">Create Reminder</span>.</li>
+  <li>Pick the <strong>Reminder Date</strong> and <strong>Reminder Time</strong>. The time must be in the future (otherwise you see <em>Choose a time in the future</em>).</li>
+  <li>Tap <span class="ui">Save</span> (or <span class="ui">Save Reminder</span> on wider screens).</li>
+</ol>
+<p>To change or clear it, use <span class="ui">Edit Reminder</span> or <span class="ui">Remove Reminder</span> in the same menu. If notifications are off for InkDrop Notes in iOS Settings, the reminder is still saved but will not alert you, so the sheet warns you.</p>
+<h3>The Reminders screen</h3>
+<p>Open <strong>Reminders</strong> from the Dashboard. It is grouped into <strong>Upcoming</strong>, <strong>Overdue</strong> and <strong>Completed</strong>. Tap <span class="ui">+</span> and type <em>What do you want to remember?</em> to make a new reminder note. Tap a row to open its note, and swipe a row for <span class="ui">Remove</span>. Each row shows its date, time and status (Scheduled, Snoozed, Overdue or Done).</p>
+<h3>What an alert looks like</h3>
+<p>The alert shows the note's title (or just <em>Reminder</em> for a locked note, an account note or an untitled note, so private titles never appear on your lock screen). Its buttons are <span class="ui">OK</span>, <span class="ui">Remind in 1 Hour</span> and <span class="ui">Remind in 15 Min</span>.</p>
+<h3>Which device alerts</h3>
+<ul>
+  <li>iPhone, iPad and Mac each alert for every reminder, whichever device created it.</li>
+  <li>The Apple Watch alerts for reminders it created itself. Reminders from your other devices reach the Watch as the iPhone's alert when the iPhone is locked.</li>
+</ul>
+<div class="note">Reminders sync through iCloud. Very rarely, devices that were offline from each other can show the same alert more than once.</div>
+<p class="toplink"><a href="#top">Back to contents</a></p>
+
+<!-- 6 -->
+<h2 class="chap" id="organizing">6. Tags, search and organizing</h2>
+<p>InkDrop Notes organizes notes with <strong>tags</strong>, not folders. A note can have tags and you can group the Notes list by tag (Settings &gt; <span class="ui">Sort Notes By</span> &gt; Group by Tag).</p>
+
+<h3 id="tags">Tags</h3>
+<p>Open the <strong>Tags</strong> tab.</p>
+<ul>
+  <li><strong>Create:</strong> <span class="ui">…</span> &gt; <span class="ui">Add</span>, type a <em>Tag Name</em>, tap <span class="ui">Create</span>. A color is chosen for you.</li>
+  <li><strong>Edit:</strong> swipe a tag, or press and hold it, for <span class="ui">Edit</span> or <span class="ui">Delete</span>. The Edit Tag screen lets you rename it, choose a color (<span class="ui">More Colors</span> for the grid) and <a href="#lock-tag">lock</a> it.</li>
+  <li><strong>Delete:</strong> deleting a tag does not delete its notes. They become <strong>UnTagged</strong> (a built-in tag that can't be deleted), and locked notes stay locked.</li>
+  <li><span class="ui">Modify Title</span> renames the Tags screen's heading.</li>
+</ul>
+
+<h3 id="favorites">Favorite tags</h3>
+<p>On the Dashboard, choose <span class="ui">Edit Favorites</span>, then tap the star beside a tag to pin it. Tap the colored dot to change a tag's color. Favorites show as chips at the top of the Dashboard.</p>
+
+<h3 id="bulk-tag">Tagging many notes at once</h3>
+<p>In a list of notes, tap <span class="ui">Select</span>, choose notes (or <span class="ui">Select All</span>), then use the menu in the bottom bar: <span class="ui">Tag…</span>, <span class="ui">Move to Note…</span>, <span class="ui">Move to Folder…</span>, <span class="ui">Share</span> or <span class="ui">Delete</span>. Choosing a tag here <em>replaces</em> any tag the selected notes already have.</p>
+
+<h3 id="search">Search</h3>
+<p>Open <strong>Search</strong> and type in <em>Search notes, tags, cards…</em>. Use the filter bar to narrow results to All, Notes, Tags, Business Cards or Attachments. Locked notes hide their content in search results until you unlock them. Search is not on the Apple Watch.</p>
+
+<h3 id="folders">Folders for attachments</h3>
+<p>Folders are only for attachments. Open <strong>Attachments</strong> to see the default folders (Photos, Files and Camera) and your own. <span class="ui">New Folder</span> asks for a name and an icon; you can rename or delete a folder later. Deleting a folder moves its contents to <strong>Files</strong>, and nothing inside is deleted. <span class="ui">Move to Folder…</span> moves selected items, and <span class="ui">Move to Note…</span> attaches them to an existing note.</p>
+<p class="toplink"><a href="#top">Back to contents</a></p>
+
+<!-- 7 -->
+<h2 class="chap" id="security">7. Privacy and security</h2>
+
+<h3 id="lock-note">Locking a note</h3>
+<ol>
+  <li>Open the note, tap <span class="ui">…</span> &gt; <span class="ui">Password Protect</span>.</li>
+  <li>Under <strong>Unlock With</strong> choose <strong>Password</strong> or <strong>Face ID</strong>. With Face ID you also set a <strong>Recovery Passcode</strong>, which is your backup.</li>
+  <li>Enter the passcode (at least 4 characters) twice and tap <span class="ui">Save</span>.</li>
+</ol>
+<p>A locked note hides its content in previews, search and Recently Edited until you unlock it. Locked notes are listed under Notes &gt; <strong>Locked</strong>. To change the method or passcode, or to take the lock off, use <span class="ui">Change Unlock Method or Passcode</span> or <span class="ui">Remove Password</span>. Locked notes can't be exported with Export As.</p>
+<div class="note"><strong>Keep your passcode safe.</strong> Write down a passcode you might forget. If you use Face ID, remember your recovery passcode as well.</div>
+
+<h3 id="lock-tag">Locking a tag</h3>
+<p>Edit a tag, open <strong>Lock</strong>, choose whether to <em>Unlock with Face ID</em>, set and confirm a passcode, then tap <span class="ui">Lock Tag and Its Notes</span>. This locks every note with that tag, and any note you tag later. Notes you locked yourself keep their own passcode. To remove it, enter the passcode and tap <span class="ui">Remove Lock</span>.</p>
+
+<h3 id="app-lock">App Lock</h3>
+<p>In <strong>Settings &gt; Security</strong>:</p>
+<ul>
+  <li><strong>Touch ID/Face ID for App</strong>: the app asks for Touch ID or Face ID (or your device passcode; on the Mac, your macOS password) each time it opens.</li>
+  <li><strong>Touch ID/Face ID or Passcode for Locked Notes</strong>: if the app is already unlocked that way, a locked note unlocks without a second prompt.</li>
+  <li><strong>Auto Lock</strong>: Immediately, 1 minute, 5 minutes or 15 minutes.</li>
+</ul>
+<p>The lock screen says <em>InkDrop Notes is Locked</em> with an <span class="ui">Unlock</span> button.</p>
+<p>Your content is stored in your own iCloud account. Passwords in Account notes are stored encrypted, and the passcode of a locked note is never stored as plain text.</p>
+<p class="toplink"><a href="#top">Back to contents</a></p>
+
+<!-- 8 -->
+<h2 class="chap" id="watch">8. Apple Watch</h2>
+<p>The main screen is titled <strong>InkDrop Notes</strong> and has: Quick Note, New List, Notes, Quicknotes, To-Do, Reminders, Lists, Meetings and <strong>More</strong> (Accounts, Business Cards and Recent), plus a <strong>Search Notes</strong> button.</p>
+<h3>What you can do on the Watch</h3>
+<table>
+  <tr><th>Item</th><th>On the Watch</th></tr>
+  <tr><td>Quick Note</td><td>Create by dictation, Scribble or keyboard, then <span class="ui">Done</span>. Back asks Save, Discard or Keep Editing.</td></tr>
+  <tr><td>Lists</td><td>Create by voice; open a list and tap an item to tick it off.</td></tr>
+  <tr><td>Reminders</td><td>Create and edit; sections Upcoming, Overdue and Completed; swipe for Remove or Edit.</td></tr>
+  <tr><td>Notes, To-Do, Meetings, Accounts, Business Cards</td><td>Browse and read. Meetings and business cards are read-only. Accounts show names only. Swipe to delete accounts and meetings.</td></tr>
+</table>
+<h3>Making a List with your voice</h3>
+<ol>
+  <li>Tap <span class="ui">New List</span>. Dictation opens.</li>
+  <li>Say the list name, then <strong>"colon"</strong>, then your items separated by <strong>"comma"</strong>. For example: <em>"Shopping List colon milk comma bread comma onion"</em>.</li>
+  <li>Tap <span class="ui">Done</span> on the dictation screen. The text before the colon becomes the title, and each comma starts the next item. Each item starts with a capital letter.</li>
+  <li>Check the title and items shown, then tap <span class="ui">Done</span>. Tap the text to say it again (this replaces what you said). The back arrow asks whether to save.</li>
+</ol>
+<div class="tip"><strong>If dictation adds its own commas.</strong> Apple's dictation sometimes puts a comma between two words by itself, which splits one item in two. If that happens, tap the text and say it again, or finish the list on your iPhone, where commas are plain text.</div>
+<h3>Locked items and access</h3>
+<p>Locked notes and groups ask for your device authentication every time you open them on the Watch. The Watch gets its access status from your iPhone: if you have not opened InkDrop Notes on your iPhone recently, the Watch may refuse to create things until you do.</p>
+<p class="toplink"><a href="#top">Back to contents</a></p>
+
+<!-- 9 -->
+<h2 class="chap" id="siri">9. Siri and Shortcuts</h2>
+<p>Always say the full name, <strong>InkDrop Notes</strong>. New phrases can take a few minutes to register. Every action is also in the <strong>Shortcuts</strong> app, and <strong>Settings &gt; Siri</strong> has buttons to open Siri settings. The Apple Watch uses your iPhone's Siri settings.</p>
+<table>
+  <tr><th>To do this</th><th>Say</th></tr>
+  <tr><td>Set a reminder</td><td>"Set an alert in InkDrop Notes", "InkDrop Notes alert", "Have InkDrop Notes remind me", "Create an InkDrop Notes reminder". Siri asks what and when, or you can say it in one sentence ("do my test at 10 AM today").</td></tr>
+  <tr><td>Create a note</td><td>"Create a note in InkDrop Notes", "New note in InkDrop Notes"</td></tr>
+  <tr><td>Quick note</td><td>"Quick note in InkDrop Notes", "Jot something down in InkDrop Notes"</td></tr>
+  <tr><td>Create a to-do</td><td>"Create a to-do in InkDrop Notes", "Add a task in InkDrop Notes"</td></tr>
+  <tr><td>Open notes, to-dos, meetings or reminders</td><td>"Open my notes in InkDrop Notes", "Open my to-dos in InkDrop Notes", "Open my meeting notes in InkDrop Notes", "Open my reminders in InkDrop Notes"</td></tr>
+  <tr><td>Search</td><td>"Search my notes in InkDrop Notes", "Find a note in InkDrop Notes" (not on Apple Watch)</td></tr>
+</table>
+<p>Reminders you create with Siri appear under Reminders in InkDrop Notes, not in Apple's Reminders app.</p>
+<p class="toplink"><a href="#top">Back to contents</a></p>
+
+<!-- 10 -->
+<h2 class="chap" id="backup">10. Backup, restore and Trash</h2>
+<h3 id="backup-auto">Backups and exporting</h3>
+<p>Open <strong>Settings &gt; Backup</strong>.</p>
+<ul>
+  <li><strong>Auto Backup</strong>: saves all notes, tags and attachments to iCloud Drive every day at 11:59 PM and keeps the last 14 days. On the Mac it runs while the app is open, and a missed backup is made the next time it opens. It needs iCloud Drive turned on.</li>
+  <li><strong>Restore From</strong> &gt; <em>Choose a day</em> restores a day's backup. You are warned that restoring replaces all data. <span class="ui">Undo Last Restore</span> brings back what you had, because a copy is saved on your device before every restore.</li>
+  <li><span class="ui">Export Notes</span> saves every note, tag and attachment to a file you can keep anywhere. <span class="ui">Import Backup</span> loads one and replaces everything.</li>
+</ul>
+<p>Exporting is always free. Restoring a full backup needs the lifetime unlock.</p>
+
+<h3 id="trash">Trash</h3>
+<p>Deleted notes, voice notes, scanned documents, attachments and business cards go to <strong>Trash</strong> (Library &gt; Templates section &gt; Trash) for 30 days, then are removed for good. Each row shows how many days are left.</p>
+<ul>
+  <li>Swipe a row, or use its menu, for <span class="ui">Restore</span> or <span class="ui">Delete Permanently</span>.</li>
+  <li><span class="ui">Select</span> lets you restore or delete several at once; the menu has <span class="ui">Empty Trash…</span>.</li>
+  <li>Permanent deletion cannot be undone. Settings has <strong>Confirm Before Permanent Delete</strong> to keep the safety question on.</li>
+</ul>
+<p class="toplink"><a href="#top">Back to contents</a></p>
+
+<!-- 11 -->
+<h2 class="chap" id="settings">11. Settings reference</h2>
+<p>On iPhone and iPad, open the Settings tab. On the Mac, open Settings from the app menu; it has tabs for Appearance, Editor, Security, Backup, Import Notes, Siri, iCloud Sync and About.</p>
+<table>
+  <tr><th>Section</th><th>What you can change</th></tr>
+  <tr><td>Appearance</td><td>Light, Dark or System; Accent Color (with <span class="ui">More Accent Colors…</span>)</td></tr>
+  <tr><td>Notes view</td><td>Sort Notes By (Date Edited, Date Created, Title, Group by Tag); Show Note Previews; Confirm Before Permanent Delete</td></tr>
+  <tr><td>Sidebar / Lists</td><td>List Zoom (iPad: Sidebar Zoom), Sidebar Spacing (iPad), Menu Size</td></tr>
+  <tr><td>Editor</td><td>Layout View (Card or List); Overview Card Width (Full or Reduced); Default Body Font and size; Default Title Font and size; Default Text Color; Show Formatting Toolbar; Auto Link Detection</td></tr>
+  <tr><td>Security</td><td>Touch ID/Face ID for App; Touch ID/Face ID or Passcode for Locked Notes; Auto Lock. See <a href="#app-lock">App Lock</a>.</td></tr>
+  <tr><td>Backup</td><td>Auto Backup, Restore From, Export Notes, Import Backup, Undo Last Restore. See <a href="#backup-auto">Backups</a>.</td></tr>
+  <tr><td>Import Notes from Other Apps</td><td><span class="ui">Import from Exported Files</span> brings in notes exported from Apple Notes and other apps (Markdown, Word, text, RTF, HTML). They are added as new notes tagged <strong>Imported</strong>.</td></tr>
+  <tr><td>Siri</td><td>Siri &amp; Shortcuts help and links to the system settings</td></tr>
+  <tr><td>iCloud Sync</td><td>Sync status and last synced time</td></tr>
+  <tr><td>About</td><td>App version and build</td></tr>
+</table>
+<p>The Mac Appearance tab also has size steppers for titles, sidebar, detail, Dashboard, overview cards and Library.</p>
+<p class="toplink"><a href="#top">Back to contents</a></p>
+
+<!-- 12 -->
+<h2 class="chap" id="help">12. Tips and troubleshooting</h2>
+<h3>Quick tips</h3>
+<ul>
+  <li>Tap the <strong>Quick Note</strong> tile first when you just need to get something down.</li>
+  <li>Star the tags you use most so they sit at the top of the Dashboard.</li>
+  <li>Use <strong>Lists</strong> for things you tick off, and <strong>To-Do</strong> when you need reminders or repeats.</li>
+  <li>If a note shows a lock, open it and unlock it before searching its text.</li>
+</ul>
+<h3>Troubleshooting</h3>
+<table>
+  <tr><th>Problem</th><th>Try this</th></tr>
+  <tr><td>A reminder didn't alert</td><td>Check that notifications are on for InkDrop Notes in your device's Settings, and that the reminder time was in the future when you saved it.</td></tr>
+  <tr><td>Notes aren't appearing on another device</td><td>Make sure both devices use the same Apple Account with iCloud on, then check Settings &gt; iCloud Sync for the status and last synced time.</td></tr>
+  <tr><td>The Watch won't create anything</td><td>Open InkDrop Notes on your iPhone so it can send the Watch its access status, then try again.</td></tr>
+  <tr><td>"Trial Limit Reached" or "Trial Ended"</td><td>Unlock the lifetime purchase, or free a slot by deleting items. Your content stays safe and exportable.</td></tr>
+  <tr><td>"Can't Verify Right Now"</td><td>Check your internet connection and tap <span class="ui">Try Again</span>. Your notes are safe.</td></tr>
+  <tr><td>I can't restore a backup</td><td>Restoring or importing a full backup needs the lifetime unlock. Exporting is always free.</td></tr>
+  <tr><td>A deleted note is missing</td><td>Look in Trash. Items stay there for 30 days.</td></tr>
+  <tr><td>Auto Backup is off</td><td>It needs iCloud Drive. Turn iCloud Drive on for this device.</td></tr>
+</table>
+<p class="toplink"><a href="#top">Back to contents</a></p>
+
+<!-- 13 -->
+<h2 class="chap" id="support">13. Support and contact</h2>
+<p>Email <a href="mailto:support@sldevapps.com">support@sldevapps.com</a>. More information is at <a href="https://sldevapps.com/support">sldevapps.com/support</a>.</p>
+<p>When you write to support, please include your device model, the iOS, macOS or watchOS version, the app version and build (Settings &gt; About), and a short description of what happened.</p>
+
+<footer>InkDrop Notes User Guide. Describes app version 1.0, build 13. Features and screen names may change in later versions.</footer>
+</main>
+</div>
+</body>
+</html>
